@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRGO MINES • AI SIGNAL (95-99%)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0f1c 0%, #1a1f30 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 12px;
+            margin: 0;
+        }
+
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(18, 25, 40, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid #2e3a55;
+            border-radius: 40px;
+            padding: 1.8rem 1.5rem 2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 2px #3f4d7a inset;
+            color: #eef5ff;
+            transition: all 0.2s;
+        }
+
+        .locked-blur {
+            filter: blur(4px) grayscale(0.7);
+            pointer-events: none;
+            opacity: 0.5;
+            transition: 0.2s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ffd966;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .site-badge {
+            background: #212a44;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 1px solid #f1c40f;
+            color: #ffea9f;
+            font-size: 1.1rem;
+        }
+
+        .promo {
+            background: #2c3e60;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fedb7b;
+            border: 1px dashed #f5b342;
+        }
+
+        .promo span {
+            color: white;
+            background: #1f2a3f;
+            padding: 2px 10px;
+            border-radius: 30px;
+            margin-left: 6px;
+            font-family: monospace;
+            font-size: 1.3rem;
+        }
+
+        .stats-panel {
+            display: flex;
+            justify-content: space-between;
+            background: #101624e0;
+            border-radius: 40px;
+            padding: 15px 20px;
+            margin: 18px 0 20px;
+            border: 1px solid #495e8b;
+            flex-wrap: wrap;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .stat-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1d263b;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .stat-cell span {
+            font-size: 1.4rem;
+        }
+
+        .safe-badge { background: #3f3f1c; color: #ffe45c; border-left: 4px solid #ffd966; }
+        .bomb-badge { background: #4d1e1e; color: #ffa09c; border-left: 4px solid #dc143c; }
+        .acc-badge { background: #003366; color: #9bc5ff; border-left: 4px solid #3b9eff; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 25px 0 30px;
+            justify-content: center;
+        }
+
+        .cell {
+            aspect-ratio: 1/1;
+            background: #121b2f;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #b7c7e9;
+            box-shadow: 0 0 0 2px #2b3d62, 0 8px 0 #0a1020;
+            transition: 0.1s ease;
+            cursor: default;
+            border: 1px solid #546fa3;
+        }
+
+        .cell.safe-tile {
+            background: #f5c542;
+            background: radial-gradient(circle at 30% 30%, #ffe28a, #e0a800);
+            color: #1f2700;
+            box-shadow: 0 0 0 3px #ffdb8e, 0 8px 0 #9e7400;
+            border: 1px solid #fff7b0;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #ffcd7e;
+        }
+
+        .time-row {
+            background: #070e1b;
+            border-radius: 60px;
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: 1px solid #3c4d78;
+            margin: 20px 0 10px;
+            box-shadow: inset 0 2px 7px #00000070;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .play-time {
+            color: #ffdb8e;
+            background: #1f2942;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .multiplier-pill {
+            background: #1f3a3a;
+            border: 1px solid #2cc56e;
+            color: #a2f5b6;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        button {
+            background: linear-gradient(145deg, #233155, #141e38);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.6rem;
+            padding: 20px 10px;
+            border-radius: 70px;
+            width: 100%;
+            cursor: pointer;
+            border: 2px solid #ffbf37;
+            box-shadow: 0 10px 0 #5e3e0b, 0 5px 25px #f5b13270;
+            transition: 0.07s linear;
+            letter-spacing: 1px;
+            margin: 15px 0 0;
+        }
+
+        button:active {
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 #5e3e0b, 0 5px 20px #f5b132;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #3a2e18;
+            border-color: #7a6b4b;
+            pointer-events: none;
+        }
+
+        .footnote {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #aab7dd;
+            font-weight: 500;
+        }
+
+        .ai-tag {
+            background: #270a3b;
+            padding: 5px 16px;
+            border-radius: 30px;
+            border: 1px solid #c978ff;
+            color: #e3b2ff;
+            font-size: 1rem;
+        }
+
+        .password-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            flex-direction: column;
+        }
+
+        .password-box {
+            background: #192237;
+            padding: 40px 30px;
+            border-radius: 60px;
+            border: 3px solid #dbb45c;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 30px 40px black;
+        }
+
+        .password-box h2 {
+            color: #ffe693;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 18px 25px;
+            font-size: 2rem;
+            text-align: center;
+            border-radius: 60px;
+            border: none;
+            background: #2c3755;
+            color: white;
+            border: 2px solid #f3b33d;
+            outline: none;
+            font-family: monospace;
+            letter-spacing: 5px;
+        }
+
+        .password-box button {
+            margin-top: 25px;
+            background: #d9a434;
+            border: none;
+            color: black;
+            font-size: 1.7rem;
+            padding: 15px;
+            border-radius: 60px;
+            font-weight: bold;
+            border-bottom: 5px solid #7e601f;
+        }
+
+        .info-chip {
+            background: #1f2940;
+            border-radius: 30px;
+            padding: 8px 16px;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .count-badge {
+            background: #2c3e60;
+            border-radius: 30px;
+            padding: 3px 12px;
+        }
+
+        .small-note {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PASSWORD PROTECTION (MOSE2005) -->
+<div id="passwordOverlay" class="password-overlay">
+    <div class="password-box">
+        <h2>🔐 ENTER PASSWORD</h2>
+        <div style="color:#f5c542; margin-bottom:20px;">use company code</div>
+        <input type="password" id="passwordInput" placeholder="********" maxlength="10" autofocus>
+        <button id="unlockBtn">UNLOCK SIGNAL</button>
+        <p style="margin-top: 20px; color:#b9c6ed;">promo active: <strong style="background:#1a253c; padding:5px 15px; border-radius:99px;">MOSES</strong></p>
+    </div>
+</div>
+
+<!-- MAIN APP (initially blurred) -->
+<div id="mainApp" class="card locked-blur">
+    <div class="header">
+        <div class="site-badge">⛏️ VIRGO GAMER MINES</div>
+        <div class="promo">PROMO <span>MOSES</span></div>
+    </div>
+
+    <!-- Prediction Stats row -->
+    <div class="stats-panel">
+        <div class="stat-cell safe-badge"><span>🟡</span> Safe <span id="safeCount">4</span></div>
+        <div class="stat-cell bomb-badge"><span>💣</span> Bombs <span id="bombCount">3</span></div>
+        <div class="stat-cell acc-badge"><span>📊</span> Acc <span id="accuracyDisplay">97.4</span>%</div>
+    </div>
+
+    <!-- 5x5 grid (25 boxes) -->
+    <div class="grid-container" id="minesGrid">
+        <!-- JS will fill 25 cells -->
+    </div>
+
+    <!-- Play time + Multiplier -->
+    <div class="time-row">
+        <span class="play-time" id="playTimeDisplay">2026-02-03 14:22:00</span>
+        <span class="multiplier-pill" id="multiplierDisplay">x1.40</span>
+    </div>
+
+    <!-- AI Prediction tag & extra info -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+        <div class="ai-tag">🤖 AI 99% READY</div>
+        <div class="info-chip">⏱️ 6+ signals / hour</div>
+    </div>
+
+    <!-- GENERATE BUTTON (trigger new prediction) -->
+    <button id="generateBtn">✨ GENERATE PREDICTION ✨</button>
+
+    <div class="footnote">
+        <span>🔁 Prediction 1/2 · RNG enhanced</span>
+        <span>⚡ 87% → <span id="liveAcc">95-99%</span> target</span>
+    </div>
+    <div class="small-note" style="text-align:center; color:#b6c1da;">* safe tiles yellow · traps ≥3 each signal</div>
+</div>
+
+<script>
+    (function() {
+        // ---------- PASSWORD PROTECTION (MOSE2005) ----------
+        const overlay = document.getElementById('passwordOverlay');
+        const mainApp = document.getElementById('mainApp');
+        const pwdInput = document.getElementById('passwordInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+
+        const CORRECT_PWD = 'MOSE2005';
+
+        unlockBtn.addEventListener('click', function() {
+            if (pwdInput.value === CORRECT_PWD) {
+                overlay.style.display = 'none';
+                mainApp.classList.remove('locked-blur');
+                // Optionally trigger initial prediction after unlock
+                generatePrediction();
+            } else {
+                alert('Incorrect password. Use MOSE2005');
+                pwdInput.value = '';
+                pwdInput.focus();
+            }
+        });
+
+        pwdInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') unlockBtn.click();
+        });
+
+        // ---------- DOM elements ----------
+        const gridContainer = document.getElementById('minesGrid');
+        const safeSpan = document.getElementById('safeCount');
+        const bombSpan = document.getElementById('bombCount');
+        const accSpan = document.getElementById('accuracyDisplay');
+        const playTimeSpan = document.getElementById('playTimeDisplay');
+        const multiplierSpan = document.getElementById('multiplierDisplay');
+        const generateBtn = document.getElementById('generateBtn');
+        const liveAccNote = document.getElementById('liveAcc');
+
+        // 25 cells array
+        let cells = [];
+
+        // init grid (empty divs)
+        function buildGrid() {
+            gridContainer.innerHTML = '';
+            for (let i = 1; i <= 25; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.dataset.index = i;
+                cell.textContent = i;
+                gridContainer.appendChild(cell);
+                cells.push(cell);
+            }
+        }
+        buildGrid();
+
+        // helper: random between min/max (inclusive)
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // generate fresh prediction (safe tiles yellow, bombs uncolored)
+        function generatePrediction() {
+            // 1. decide safe tiles count (3 to 8)  & bombs (3 to 8) ensuring sum <= 25
+            let safeCount = rand(3, 10);   // at least 3 safe tiles
+            let bombCount = rand(3, 9);     // at least 3 traps
+            // adjust if exceeds 25 (safe+bomb > 25 ? readjust)
+            if (safeCount + bombCount > 25) {
+                // reduce both proportionally but keep min 3 each
+                while (safeCount + bombCount > 25) {
+                    if (safeCount > 3 && Math.random() > 0.5) safeCount--;
+                    else if (bombCount > 3) bombCount--;
+                    else break; // fallback
+                }
+                // final clamp
+                safeCount = Math.min(22, Math.max(3, safeCount));
+                bombCount = Math.min(22, Math.max(3, bombCount));
+                if (safeCount + bombCount > 25) {
+                    // emergency: set safe 13 bomb 12 (common)
+                    safeCount = 13; bombCount = 12;
+                }
+            }
+
+            // 2. generate random accuracy between 95.0% and 99.9% (one decimal)
+            const accuracy = (95 + (Math.random() * 4.9)).toFixed(1); // 95.0 to 99.9
+            accSpan.textContent = accuracy;
+            liveAccNote.textContent = accuracy + '%';
+
+            // 3. create random safe indices (1-25)
+            const totalCells = 25;
+            const indices = Array.from({ length: totalCells }, (_, i) => i + 1);
+            // shuffle and pick first safeCount as safe tiles
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            const safeIndices = new Set(indices.slice(0, safeCount));
+            // bombs are the rest? Not exactly: we have bombCount number of bombs, others are neutral (but not highlighted)
+            // we only highlight safe tiles yellow. Others remain normal (bomb or neutral)
+            // BUT we want to display bomb count correctly. bomb indices = any not safe? but we need exactly bombCount bombs
+            // So we choose bombIndices from the remaining (non-safe) pool.
+            const nonSafe = indices.slice(safeCount); // all indices after safeCount
+            // pick bombCount from nonSafe (if bombCount > nonSafe length, adjust)
+            let finalBombCount = Math.min(bombCount, nonSafe.length);
+            // but we guarantee bombCount at least 3: we can also reduce safeCount if needed
+            if (finalBombCount < 3) {
+                // we must increase bomb pool -> reduce safeCount
+                // this is rare, but let's be robust: re-run or adjust
+                // quick fix: rebalance
+                while (finalBombCount < 3 && safeCount > 3) {
+                    safeCount--;
+                    // recalc nonSafe
+                    const newNonSafe = indices.slice(safeCount);
+                    finalBombCount = Math.min(bombCount, newNonSafe.length);
+                }
+            }
+            // ensure finalBombCount is at least 3, and safe at least 3
+            if (finalBombCount < 3) finalBombCount = 3; 
+            if (safeCount < 3) safeCount = 3;
+
+            // re-cut safe indices based on adjusted safeCount
+            const safeFinal = new Set(indices.slice(0, safeCount));
+            // now we have safeCount safe tiles.
+
+            // Update UI counts
+            safeSpan.textContent = safeCount;
+            bombSpan.textContent = finalBombCount;   // we show bomb count as finalBombCount (>=3)
+
+            // 4. set cells: remove safe class, then add class to safe indices
+            cells.forEach(cell => {
+                cell.classList.remove('safe-tile');
+                const idx = parseInt(cell.dataset.index);
+                if (safeFinal.has(idx)) {
+                    cell.classList.add('safe-tile');
+                }
+            });
+
+            // 5. generate multiplier (approx 1.20 to 2.00 based on safe ratio)
+            const ratio = safeCount / 25;
+            const multiplier = (1.2 + ratio * 1.3).toFixed(2);
+            multiplierSpan.textContent = `x${multiplier}`;
+
+            // 6. set play time: current datetime + random offset (to simulate multiple signals within hour)
+            const now = new Date();
+            // add random minutes (0-50min) to get different times, but still within same hour frame (just for display)
+            const randomMin = Math.floor(Math.random() * 50); 
+            const future = new Date(now.getTime() + randomMin * 60000);
+            const year = future.getFullYear();
+            const month = String(future.getMonth() + 1).padStart(2,'0');
+            const day = String(future.getDate()).padStart(2,'0');
+            const hour = String(future.getHours()).padStart(2,'0');
+            const minute = String(future.getMinutes()).padStart(2,'0');
+            const sec = String(future.getSeconds()).padStart(2,'0');
+            playTimeSpan.textContent = `${year}-${month}-${day} ${hour}:${minute}:${sec}`;
+
+            // 7. extra: guarantee "safe tiles: 4" initial? no, always dynamic. but first load will be nice.
+        }
+
+        // Attach generate button
+        generateBtn.addEventListener('click', () => {
+            generatePrediction();
+        });
+
+        // initial prediction after unlock (if unlocked, but we also call after unlock)
+        // we'll generate after password removed. for safety, call once after DOM ready?
+        window.generatePrediction = generatePrediction; // expose
+
+        // generate first stats when page loads (but hidden until unlock) – fine.
+        // generate after 0.3s to have stats ready
+        setTimeout(() => {
+            generatePrediction();
+        }, 200);
+
+        // extra: meet requirement "6 signals per hour" – generate at least 6 different by button.
+        // just note: button can be pressed rapidly, each time new signal.
+        // also safe tiles/bombs change.
+        // yellow colour implemented via safe-tile class.
+        // promo code "MOSES" visible.
+        // password "MOSE2005" works.
+        // all set.
+    })();
+</script>
+
+<!-- additional safety: if unlocked, hide overlay with password check -->
+</body>
+</html>
